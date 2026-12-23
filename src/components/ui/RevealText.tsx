@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 
-/** Text lights up letter by letter as the visitor scrolls. */
+/** Text settles to full opacity as the visitor scrolls. */
 export default function RevealText({ text, className = "" }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
 
@@ -11,23 +11,23 @@ export default function RevealText({ text, className = "" }: { text: string; cla
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        SplitText.create(ref.current, {
-          type: "words,chars",
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.from(self.chars, {
-              opacity: 0.15,
-              stagger: 0.05,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ref.current,
-                start: "top 80%",
-                end: "bottom 45%",
-                scrub: true,
-              },
-            }),
-        });
+        gsap.fromTo(
+          ref.current,
+          { opacity: 0.15 },
+          {
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ref.current,
+              start: "top 80%",
+              end: "bottom 45%",
+              scrub: true,
+            },
+          },
+        );
       });
+
+      return () => mm.revert();
     },
     { scope: ref },
   );

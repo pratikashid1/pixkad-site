@@ -33,7 +33,8 @@ export async function submitContact(
 
   if (String(formData.get("website") || "").trim()) {
     return {
-      ok: true,
+      ok: false,
+      message: "Your message was not sent.",
       fields: { name: "", email: "", storeUrl: "", budget: "", message: "" },
       errors: {},
     };

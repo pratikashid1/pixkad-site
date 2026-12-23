@@ -9,9 +9,20 @@ import { site } from "@/content/site";
 export default function Header() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
+  const previousPathname = useRef(pathname);
   const [expanded, setExpanded] = useState(false);
   const [light, setLight] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    const frame = window.requestAnimationFrame(() => {
+      setExpanded(false);
+      setMenuOpen(false);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
 
   useEffect(() => {
     const header = headerRef.current;

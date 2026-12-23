@@ -13,8 +13,28 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Pixkad | Shopify store design and development",
-  description: "Pixkad designs and builds Shopify stores that are fast, clear and built to sell.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  ),
+  title: {
+    default: "Pixkad | Shopify store design and development",
+    template: "%s | Pixkad",
+  },
+  description:
+    "Pixkad designs and builds Shopify stores that are fast, clear and built to sell.",
+  openGraph: {
+    type: "website",
+    siteName: "Pixkad",
+    title: "Pixkad | Shopify store design and development",
+    description:
+      "Pixkad designs and builds Shopify stores that are fast, clear and built to sell.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pixkad | Shopify store design and development",
+    description:
+      "Pixkad designs and builds Shopify stores that are fast, clear and built to sell.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

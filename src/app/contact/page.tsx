@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import ContactForm from "@/app/contact/ContactForm";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Tell Pixkad about your Shopify store project.",
+  openGraph: {
+    title: "Contact Pixkad",
+    description: "Tell Pixkad about your Shopify store project.",
+  },
+};
 
 export default function ContactPage() {
   return (

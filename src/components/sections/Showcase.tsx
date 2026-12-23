@@ -81,7 +81,7 @@ export default function Showcase() {
   return (
     <section
       ref={ref}
-      className="relative min-h-[100svh] py-20 lg:min-h-[250svh] lg:py-0"
+      className="relative min-h-[100svh] overflow-x-clip py-20 lg:min-h-[250svh] lg:py-0"
     >
       <div className="showcase-sticky relative mx-auto flex min-h-[100svh] max-w-[1200px] items-center justify-center px-4 lg:px-6">
         <div className="showcase-screen relative w-full origin-center rounded-[28px] border border-line bg-[#0d0d0d] p-3 shadow-[0_40px_120px_rgba(0,0,0,0.6)] lg:w-[1120px]">

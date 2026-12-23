@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/content/site";
+
+export const metadata: Metadata = {
+  title: "Blog",
+  description: "Shopify design, development and ecommerce articles from Pixkad.",
+  openGraph: {
+    title: "Pixkad Blog",
+    description: "Shopify design, development and ecommerce articles from Pixkad.",
+  },
+};
 
 export default function BlogPage() {
   return (

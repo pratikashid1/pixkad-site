@@ -14,39 +14,47 @@ export default function Stages() {
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        const stages = ref.current?.querySelectorAll<HTMLElement>(".stage-panel");
-        const activeText = ref.current?.querySelectorAll<HTMLElement>(".stage-active-text");
-        if (!stages?.length || !activeText?.length) return;
+        const frame = window.requestAnimationFrame(() => {
+          if (!ref.current?.isConnected) return;
+          const stages = ref.current.querySelectorAll<HTMLElement>(".stage-panel");
+          const activeText = ref.current.querySelectorAll<HTMLElement>(".stage-active-text");
+          if (!stages.length || !activeText.length) return;
 
-        gsap.set(activeText, { opacity: (_, element) => element === activeText[0] ? 1 : 0 });
-
-        stages.forEach((panel, index) => {
-          ScrollTrigger.create({
-            trigger: panel,
-            start: "top 50%",
-            end: "bottom 50%",
-            onEnter: () => setActiveIndex(index),
-            onEnterBack: () => setActiveIndex(index),
+          gsap.set(activeText, {
+            opacity: (_, element) => (element === activeText[0] ? 1 : 0),
           });
 
-          const mockup = panel.querySelector<HTMLElement>(".stage-mockup");
-          if (mockup) {
-            gsap.fromTo(
-              mockup,
-              { y: -45 },
-              {
-                y: 45,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: panel,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: 1,
+          stages.forEach((panel, index) => {
+            if (!panel.isConnected) return;
+            ScrollTrigger.create({
+              trigger: panel,
+              start: "top 50%",
+              end: "bottom 50%",
+              onEnter: () => setActiveIndex(index),
+              onEnterBack: () => setActiveIndex(index),
+            });
+
+            const mockup = panel.querySelector<HTMLElement>(".stage-mockup");
+            if (mockup?.isConnected) {
+              gsap.fromTo(
+                mockup,
+                { y: -45 },
+                {
+                  y: 45,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: panel,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1,
+                  },
                 },
-              },
-            );
-          }
+              );
+            }
+          });
         });
+
+        return () => window.cancelAnimationFrame(frame);
       });
 
       return () => mm.revert();

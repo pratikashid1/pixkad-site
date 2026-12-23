@@ -1,19 +1,34 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "@/lib/gsap";
 import { site } from "@/content/site";
 
 export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const refreshTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (refreshTimer.current !== null) {
+        window.clearTimeout(refreshTimer.current);
+      }
+    };
+  }, []);
 
   const toggle = (index: number) => {
     setOpenIndex((current) => (current === index ? null : index));
   };
 
   const refreshAfterTransition = () => {
-    window.setTimeout(() => ScrollTrigger.refresh(), 450);
+    if (refreshTimer.current !== null) {
+      window.clearTimeout(refreshTimer.current);
+    }
+    refreshTimer.current = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      refreshTimer.current = null;
+    }, 450);
   };
 
   return (

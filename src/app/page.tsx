@@ -9,6 +9,7 @@ import LightSection from "@/components/sections/LightSection";
 import Launches from "@/components/sections/Launches";
 import Blog from "@/components/sections/Blog";
 import Faq from "@/components/sections/Faq";
+import Cta from "@/components/sections/Cta";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       <Launches />
       <Blog />
       <Faq />
+      <Cta />
     </main>
   );
 }

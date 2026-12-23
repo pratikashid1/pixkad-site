@@ -95,7 +95,7 @@ export default function Hero() {
   return (
     <section
       ref={ref}
-      className="relative min-h-[100svh] overflow-x-clip px-4 pt-36 pb-20 md:px-6 md:pt-36"
+      className="relative min-h-[100svh] overflow-x-clip px-4 pt-36 pb-28 md:px-6 md:pt-36 md:pb-32"
       style={{
         background:
           "radial-gradient(circle at 50% 12%, rgba(109,67,240,0.10) 0, rgba(109,67,240,0.04) 18%, transparent 38%)",

@@ -1,18 +1,44 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import FillButton from "@/components/ui/FillButton";
+import { gsap, useGSAP } from "@/lib/gsap";
 
 export default function Header() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
+  const menuRef = useRef<HTMLDivElement>(null);
   const [light, setLight] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useGSAP(
+    () => {
+      if (!menuOpen) return;
+
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".mobile-menu-backdrop",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.3, ease: "power3.out" },
+        );
+        gsap.fromTo(
+          ".mobile-menu-panel",
+          { opacity: 0, y: -12, scale: 0.98 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power3.out" },
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: menuRef, dependencies: [menuOpen] },
+  );
 
   useEffect(() => {
     if (previousPathname.current === pathname) return;
@@ -97,18 +123,24 @@ export default function Header() {
       >
         <nav
           aria-label="Primary navigation"
-          className={`flex h-[52px] w-[318px] items-center rounded-2xl p-1.5 transition-colors duration-300 md:w-[620px] ${
+          className={`mx-auto flex h-16 w-[calc(100vw-32px)] max-w-[360px] items-center rounded-2xl border p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-colors duration-300 md:h-[52px] md:w-[620px] md:max-w-none ${
             light
-              ? "bg-paper-2 text-ink"
-              : "bg-[#181818] text-paper"
+              ? "border-white/50 bg-paper-2/90 text-ink"
+              : "border-line bg-[#181818]/95 text-paper"
           }`}
         >
           <Link
             href="/"
-            className="flex h-10 shrink-0 items-center px-4 text-xl font-semibold tracking-tight"
+            className="flex h-10 shrink-0 items-center px-3"
             aria-label="Pixkad home"
           >
-            Pixkad
+            <Image
+              src={light ? "/pixkad-logo-inverse.png" : "/pixkad-logo.png"}
+              alt="Pixkad"
+              width={112}
+              height={112}
+              className="h-[52px] w-[52px] object-contain md:h-[55px] md:w-[55px]"
+            />
           </Link>
 
           <div className="hidden min-w-0 flex-1 items-center justify-center md:flex">
@@ -116,7 +148,7 @@ export default function Header() {
               <FillButton
                 key={item.href}
                 href={item.href}
-                className={light ? "bg-paper-2 text-ink" : "bg-[#181818] text-paper"}
+                className={light ? "bg-transparent text-ink" : "bg-transparent text-paper"}
                 fillClassName={light ? "bg-[#dfdfdf]" : "bg-surface-2"}
                 sizeClassName="rounded-full px-3 py-2.5"
               >
@@ -127,7 +159,7 @@ export default function Header() {
 
           <FillButton
             href="/contact"
-            className="ml-auto hidden bg-brand text-paper md:flex"
+            className="ml-auto hidden bg-brand text-paper max-md:hidden md:flex"
             fillClassName="bg-violet"
             sizeClassName="h-10 shrink-0 rounded-xl px-4"
           >
@@ -136,48 +168,54 @@ export default function Header() {
 
           <button
             type="button"
-            className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-xl md:hidden"
+            className="ml-auto flex h-12 w-12 shrink-0 items-center justify-center rounded-xl md:hidden"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </nav>
       </header>
 
       {menuOpen && (
-        <div
-          className={`fixed inset-0 z-40 flex flex-col px-6 pt-28 pb-8 md:hidden ${
-            light ? "bg-paper-2 text-ink" : "bg-ink text-paper"
-          }`}
-        >
-          <nav aria-label="Mobile navigation" className="flex flex-1 flex-col">
+        <div ref={menuRef} className="fixed inset-0 z-40 md:hidden">
+          <button
+            type="button"
+            className="mobile-menu-backdrop fixed inset-0 z-0 cursor-default bg-ink/45"
+            onClick={closeMenu}
+            aria-label="Close menu"
+          />
+          <div
+            className={`mobile-menu-panel fixed top-24 right-4 left-4 z-10 max-h-[calc(100dvh-112px)] overflow-y-auto rounded-3xl border p-3 shadow-[0_24px_70px_rgba(0,0,0,0.45)] ${
+              light
+                ? "border-black/10 bg-paper-2 text-ink"
+                : "border-line bg-surface text-paper"
+            }`}
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col">
             {site.nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={closeMenu}
-                className="border-b border-line py-5 text-4xl font-medium leading-none"
+                className={`flex h-14 items-center border-b px-3 text-lg font-medium ${
+                  light ? "border-black/10" : "border-line"
+                }`}
               >
                 {item.label}
               </Link>
             ))}
-          </nav>
-          <Link
-            href={site.bookingUrl}
-            onClick={closeMenu}
-            className="mb-3 flex h-14 items-center justify-center rounded-2xl bg-surface-2 text-center"
-          >
-            Book a call
-          </Link>
-          <Link
-            href="/contact"
-            onClick={closeMenu}
-            className="flex h-14 items-center justify-center rounded-2xl bg-brand text-paper"
-          >
-            Contact
-          </Link>
+            </nav>
+
+            <Link
+              href="/contact"
+              onClick={closeMenu}
+              className="mt-3 flex h-14 items-center justify-center rounded-2xl bg-brand text-paper"
+            >
+              Contact
+            </Link>
+          </div>
         </div>
       )}
     </>

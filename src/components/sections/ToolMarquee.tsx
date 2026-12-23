@@ -41,7 +41,7 @@ export default function ToolMarquee() {
   );
 
   return (
-    <section className="overflow-hidden border-y border-line py-16 md:py-20" aria-label="Tools and platforms">
+    <section className="overflow-hidden border-y border-line py-16 md:py-24" aria-label="Tools and platforms">
       <div className="animate-marquee hover:[animation-play-state:paused] flex w-max motion-reduce:animate-none">
         {list}
         <div aria-hidden="true" className="flex shrink-0">

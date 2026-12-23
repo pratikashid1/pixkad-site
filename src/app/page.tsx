@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
-import Showcase from "@/components/sections/Showcase";
 import ToolMarquee from "@/components/sections/ToolMarquee";
 import Statement from "@/components/sections/Statement";
 import Stats from "@/components/sections/Stats";
@@ -27,7 +26,6 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Showcase />
       <ToolMarquee />
       <Statement />
       <Stats />

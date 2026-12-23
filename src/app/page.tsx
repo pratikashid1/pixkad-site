@@ -6,6 +6,9 @@ import Stats from "@/components/sections/Stats";
 import Stages from "@/components/sections/Stages";
 import Services from "@/components/sections/Services";
 import LightSection from "@/components/sections/LightSection";
+import Launches from "@/components/sections/Launches";
+import Blog from "@/components/sections/Blog";
+import Faq from "@/components/sections/Faq";
 
 export default function Home() {
   return (
@@ -18,6 +21,9 @@ export default function Home() {
       <Stages />
       <Services />
       <LightSection />
+      <Launches />
+      <Blog />
+      <Faq />
     </main>
   );
 }

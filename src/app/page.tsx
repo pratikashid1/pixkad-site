@@ -3,6 +3,7 @@ import Showcase from "@/components/sections/Showcase";
 import ToolMarquee from "@/components/sections/ToolMarquee";
 import Statement from "@/components/sections/Statement";
 import Stats from "@/components/sections/Stats";
+import Stages from "@/components/sections/Stages";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <ToolMarquee />
       <Statement />
       <Stats />
+      <Stages />
     </main>
   );
 }

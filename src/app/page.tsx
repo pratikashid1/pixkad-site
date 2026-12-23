@@ -4,6 +4,7 @@ import ToolMarquee from "@/components/sections/ToolMarquee";
 import Statement from "@/components/sections/Statement";
 import Stats from "@/components/sections/Stats";
 import Stages from "@/components/sections/Stages";
+import Services from "@/components/sections/Services";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Statement />
       <Stats />
       <Stages />
+      <Services />
     </main>
   );
 }

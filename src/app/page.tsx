@@ -5,6 +5,7 @@ import Statement from "@/components/sections/Statement";
 import Stats from "@/components/sections/Stats";
 import Stages from "@/components/sections/Stages";
 import Services from "@/components/sections/Services";
+import LightSection from "@/components/sections/LightSection";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <Stats />
       <Stages />
       <Services />
+      <LightSection />
     </main>
   );
 }

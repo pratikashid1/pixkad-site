@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import FillButton from "@/components/ui/FillButton";
 
 export default function Header() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
-  const [expanded, setExpanded] = useState(false);
   const [light, setLight] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -18,7 +18,6 @@ export default function Header() {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
     const frame = window.requestAnimationFrame(() => {
-      setExpanded(false);
       setMenuOpen(false);
     });
     return () => window.cancelAnimationFrame(frame);
@@ -95,23 +94,14 @@ export default function Header() {
       <header
         ref={headerRef}
         className="fixed top-4 left-1/2 z-50 -translate-x-1/2"
-        onMouseEnter={() => setExpanded(true)}
-        onMouseLeave={() => setExpanded(false)}
-        onFocus={() => setExpanded(true)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setExpanded(false);
-          }
-        }}
       >
         <nav
           aria-label="Primary navigation"
-          className={`flex h-[52px] items-center rounded-2xl p-1.5 transition-[width,background-color,color] duration-400 ${
+          className={`flex h-[52px] w-[318px] items-center rounded-2xl p-1.5 transition-colors duration-300 md:w-[620px] ${
             light
               ? "bg-paper-2 text-ink"
               : "bg-[#181818] text-paper"
-          } w-[318px] ${expanded ? "md:w-[620px]" : "md:w-[318px]"}`}
-          style={{ transitionDuration: "400ms" }}
+          }`}
         >
           <Link
             href="/"
@@ -122,37 +112,27 @@ export default function Header() {
           </Link>
 
           <div className="hidden min-w-0 flex-1 items-center justify-center md:flex">
-            {site.nav.map((item, index) => (
-              <Link
+            {site.nav.map((item) => (
+              <FillButton
                 key={item.href}
                 href={item.href}
-                className={`px-2.5 text-sm font-medium transition-opacity duration-300 ${
-                  expanded ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
-                }`}
-                style={{
-                  transitionDelay: expanded ? `${100 + index * 70}ms` : "0ms",
-                }}
+                className={light ? "bg-paper-2 text-ink" : "bg-[#181818] text-paper"}
+                fillClassName={light ? "bg-[#dfdfdf]" : "bg-surface-2"}
+                sizeClassName="rounded-full px-3 py-2.5"
               >
-                {item.label}
-              </Link>
+                <span className="text-sm font-medium">{item.label}</span>
+              </FillButton>
             ))}
           </div>
 
-          <Link
-            href={site.bookingUrl}
-            className={`hidden h-10 shrink-0 items-center rounded-xl bg-surface-2 px-4 text-sm font-medium transition-[opacity,width,padding] duration-300 md:flex ${
-              expanded ? "pointer-events-none w-0 px-0 opacity-0" : "w-auto opacity-100"
-            } ${light ? "bg-[#dfdfdf] text-ink" : "text-paper"}`}
-          >
-            Book a call
-          </Link>
-
-          <Link
+          <FillButton
             href="/contact"
-            className="ml-auto hidden h-10 shrink-0 items-center rounded-xl bg-brand px-4 text-sm font-medium text-paper md:flex"
+            className="ml-auto hidden bg-brand text-paper md:flex"
+            fillClassName="bg-violet"
+            sizeClassName="h-10 shrink-0 rounded-xl px-4"
           >
-            Contact
-          </Link>
+            <span className="text-sm font-medium">Contact</span>
+          </FillButton>
 
           <button
             type="button"

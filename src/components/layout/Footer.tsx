@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
+import RollLink from "@/components/ui/RollLink";
+import FooterContact from "@/components/layout/FooterContact";
 
 export default function Footer() {
   const [currentYear, setCurrentYear] = useState(2026);
@@ -23,13 +24,14 @@ export default function Footer() {
               <p className="mb-5 text-sm font-medium text-paper md:text-base">Cases</p>
               <div className="flex flex-col items-start gap-3">
                 {site.cases.slice(0, 5).map((item) => (
-                  <Link
+                  <RollLink
                     key={item.title}
                     href="/#work"
-                    className="text-sm text-mist transition-colors hover:text-paper"
+                    className="text-sm"
+                    style={{ "--roll-color": "#9e9e9e", "--roll-hover": "#f7f7f7" }}
                   >
                     {item.title}
-                  </Link>
+                  </RollLink>
                 ))}
               </div>
             </nav>
@@ -38,13 +40,14 @@ export default function Footer() {
               <p className="mb-5 text-sm font-medium text-paper md:text-base">Services</p>
               <div className="flex flex-col items-start gap-3">
                 {site.services.slice(0, 5).map((item) => (
-                  <Link
+                  <RollLink
                     key={item.id}
                     href="/#services"
-                    className="text-sm text-mist transition-colors hover:text-paper"
+                    className="text-sm"
+                    style={{ "--roll-color": "#9e9e9e", "--roll-hover": "#f7f7f7" }}
                   >
                     {item.title}
-                  </Link>
+                  </RollLink>
                 ))}
               </div>
             </nav>
@@ -53,47 +56,21 @@ export default function Footer() {
               <p className="mb-5 text-sm font-medium text-paper md:text-base">About us</p>
               <div className="flex flex-col items-start gap-3">
                 {site.nav.map((item) => (
-                  <Link
+                  <RollLink
                     key={item.href}
                     href={item.href}
-                    className="text-sm text-mist transition-colors hover:text-paper"
+                    className="text-sm"
+                    style={{ "--roll-color": "#9e9e9e", "--roll-hover": "#f7f7f7" }}
                   >
                     {item.label}
-                  </Link>
+                  </RollLink>
                 ))}
               </div>
             </nav>
           </div>
 
-          <div className="order-first md:order-none md:text-right">
-            <a
-              href={`mailto:${site.email}`}
-              className="block text-[clamp(1.55rem,7vw,2.25rem)] font-medium leading-tight tracking-tight break-all md:text-[clamp(2.25rem,4vw,3.75rem)]"
-            >
-              {site.email}
-            </a>
-
-            <div className="mt-7 flex items-center gap-2 md:justify-end">
-              {site.socials.map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold text-paper transition-colors hover:bg-surface-2"
-                >
-                  {social.label === "Instagram" && (
-                    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none">
-                      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
-                      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
-                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-                    </svg>
-                  )}
-                  {social.label === "LinkedIn" && <span className="text-lg font-bold">in</span>}
-                  {social.label === "Behance" && <span className="text-base font-bold">Be</span>}
-                  {social.label === "X" && <span className="text-lg font-medium">X</span>}
-                </Link>
-              ))}
-            </div>
+          <div className="order-first w-full md:order-none">
+            <FooterContact />
           </div>
         </div>
 

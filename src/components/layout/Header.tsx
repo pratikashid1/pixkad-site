@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import FillButton from "@/components/ui/FillButton";
+import RollLink from "@/components/ui/RollLink";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 export default function Header() {
@@ -145,15 +146,18 @@ export default function Header() {
 
           <div className="hidden min-w-0 flex-1 items-center justify-center md:flex">
             {site.nav.map((item) => (
-              <FillButton
+              <RollLink
                 key={item.href}
                 href={item.href}
-                className={light ? "bg-transparent text-ink" : "bg-transparent text-paper"}
-                fillClassName={light ? "bg-[#dfdfdf]" : "bg-surface-2"}
-                sizeClassName="rounded-full px-3 py-2.5"
+                className="rounded-full px-3 py-2.5 text-sm font-medium"
+                style={
+                  light
+                    ? { "--roll-color": "#242424", "--roll-hover": "#242424" }
+                    : { "--roll-color": "#f7f7f7", "--roll-hover": "#ffffff" }
+                }
               >
-                <span className="text-sm font-medium">{item.label}</span>
-              </FillButton>
+                {item.label}
+              </RollLink>
             ))}
           </div>
 

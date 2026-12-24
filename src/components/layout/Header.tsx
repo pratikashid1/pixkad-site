@@ -123,7 +123,7 @@ export default function Header() {
       >
         <nav
           aria-label="Primary navigation"
-          className={`mx-auto flex h-16 w-[calc(100vw-32px)] max-w-[360px] items-center rounded-2xl border p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-colors duration-300 md:h-[52px] md:w-[620px] md:max-w-none ${
+          className={`mx-auto flex h-16 w-[calc(100vw-32px)] max-w-[360px] items-center rounded-2xl border p-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-colors duration-300 md:h-[52px] md:w-[620px] md:max-w-none ${
             light
               ? "border-white/50 bg-paper-2/90 text-ink"
               : "border-line bg-[#181818]/95 text-paper"

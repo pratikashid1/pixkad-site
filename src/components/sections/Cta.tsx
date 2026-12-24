@@ -8,7 +8,7 @@ import CheckoutWidget from "@/components/visuals/CheckoutWidget";
 
 export default function Cta() {
   return (
-    <section className="px-6 py-20 md:px-10 md:py-32">
+    <section id="contact" className="px-6 py-20 md:px-10 md:py-32">
       <div
         className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[32px] border border-line bg-surface px-6 py-16 md:px-12 md:py-20"
         style={{

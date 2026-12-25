@@ -1,36 +1,32 @@
-# Pixkad: project rules
+# Project Rules
 
-## What we are building
-An original marketing website for Pixkad, a Shopify store design and development agency.
-Dark, confident, motion-rich. Never copy another company's logo, text, images or code.
+Pixkad is a Shopify design agency. This is a Next.js site. The header, footer, hero, stats and stages sections already exist.
 
-## Stack
-Next.js 16 (App Router, `src/`), TypeScript, Tailwind CSS v4, GSAP (ScrollTrigger, SplitText), Lenis, lucide-react.
-This Next.js version may differ from what you know. Check `node_modules/next/dist/docs/` before using an unfamiliar API.
+## How to work
 
-## Code rules
-- Server Components by default. Add "use client" only where there is state, events or animation.
-- Import gsap, ScrollTrigger, SplitText and useGSAP only from `@/lib/gsap`.
-- Animate inside `useGSAP(..., { scope: ref })`. Wrap motion in `gsap.matchMedia()` with `(prefers-reduced-motion: no-preference)`.
-- Content must be fully visible when JavaScript animation does not run.
-- Animate only transform and opacity (plus SVG stroke drawing). Use CSS `position: sticky` instead of pinning, except in Showcase.
-- Never put `overflow: hidden` on an ancestor of a sticky element.
-- Tailwind v4: there is no tailwind.config file. Colours live in `@theme` in `globals.css` (`bg-ink`, `text-mist`, `bg-brand`).
-- Company facts, lists and numbers come from `@/content/site`; short headings may live in the component. Never invent clients, reviews, awards or statistics.
-- Build mockups and charts with HTML, CSS and inline SVG. No remote images. No new dependencies without asking.
-- lucide-react has no brand icons (Instagram, LinkedIn, X, Behance). Use text or your own inline SVG.
-- Use `@/components/ui/FillButton` for call-to-action links. Size it with `sizeClassName`. It sets `relative`, so to fix or absolutely place it, wrap it in a positioned div.
-- One component per file: `src/components/layout/` for header and footer, `src/components/sections/` for page sections.
+- Build only the section named in the prompt. Do not restyle other sections.
+- Read the existing code first and reuse its font, styling method, breakpoints and folder structure.
+- TypeScript. Use framer-motion (or motion if already installed) and lucide-react. Install nothing else.
+- One component per section in components/sections/, copy and data in data/.
+- Add new sections to the home page after the stages section, in the order they are requested.
+- Implement every measurement and animation listed. Do not simplify or replace them with a plain fade.
 
-## Design system
-- Background `ink`; cards `surface`, 1px `line` border, radius 24px.
-- Headings: weight 500, line-height 1.05, tight tracking, centred unless a prompt says otherwise.
-- Body text: `text-mist`, max width about 60 characters.
-- Section spacing: `py-20` mobile, `py-32` desktop. Content max width 1200px.
-- Motion: 0.6 to 1s, `power3.out`. Loops are slow and subtle.
+## Reference images
 
-## Quality bar
-- Works at 360, 768, 1280 and 1920px with no horizontal scrollbar.
-- Semantic HTML, keyboard reachable, visible focus, decorative visuals `aria-hidden`.
-- After every task run `npm run lint` and `npm run build`, and fix every error before you finish.
-- Write complete files. No TODOs, no "rest of code here".
+- Pixel values are for a 1280px wide window. Center content with max-widths on larger screens.
+- An attached image shows LAYOUT, SPACING and STYLE only. Never copy its text, logos, names, reviews or awards.
+- Use exactly the copy written in the prompt.
+
+## Design tokens
+
+- Dark background #070707, card #0f0f0f, card border #1c1c1c
+- Light background #fdfdfd, light card #f3f3f3, dark text #111
+- Muted text #6e6e6e, red #ee3524, purple #753cf6, yellow #fdd535
+- Headings weight 500, centered unless stated
+
+## Quality
+
+- Desktop 1024px and up, tablet 768-1023px, mobile below 768px.
+- Animate transform and opacity where possible. Respect prefers-reduced-motion.
+- No horizontal scroll (overflow-x: clip). No hydration or console errors.
+- Run the build and fix all errors before finishing.

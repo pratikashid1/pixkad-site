@@ -55,8 +55,6 @@ export const site = {
       highlight: "We build custom apps, integrations and automations.",
     },
   ],
-  servicesIntro:
-    "Bring us a goal such as more repeat orders. We suggest what to do, agree a plan with you and deliver it.",
   services: [
     { id: "strategy", title: "Store strategy", text: "We study your products, buyers and numbers before drawing anything." },
     { id: "brand", title: "Brand identity", text: "Logo, colour and type that make your store easy to recognise." },

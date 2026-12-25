@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
+import ProofSection from "@/components/sections/ProofSection";
+import StagesSection from "@/components/sections/StagesSection";
+import ServicesIntro from "@/components/sections/ServicesIntro";
+import ServiceCards from "@/components/sections/ServiceCards";
 import ToolMarquee from "@/components/sections/ToolMarquee";
 import Statement from "@/components/sections/Statement";
 import Stats from "@/components/sections/Stats";
 import Stages from "@/components/sections/Stages";
-import Services from "@/components/sections/Services";
 import LightSection from "@/components/sections/LightSection";
 import Launches from "@/components/sections/Launches";
 import Blog from "@/components/sections/Blog";
@@ -26,11 +29,14 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <ProofSection />
+      <StagesSection />
+      <ServicesIntro />
+      <ServiceCards />
       <ToolMarquee />
       <Statement />
       <Stats />
       <Stages />
-      <Services />
       <LightSection />
       <Launches />
       <Blog />

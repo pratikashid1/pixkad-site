@@ -1,0 +1,110 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #1c1c1c;
+  border-radius: 24px;
+  background: #0f0f0f;
+  text-align: center;
+}
+
+.strategy {
+  height: 535px;
+}
+
+.brand {
+  height: 450px;
+}
+
+.apps {
+  height: 463px;
+}
+
+.store {
+  height: 484px;
+}
+
+.mobile {
+  height: 520px;
+}
+
+.development {
+  height: 580px;
+}
+
+.glow {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    circle at 85% 30%,
+    rgba(255, 255, 255, 0.06),
+    transparent 35%
+  );
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  padding: 62px 24px 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.description {
+  max-width: 300px;
+  margin: 12px auto 0;
+  color: #6e6e6e;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+@media (max-width: 767px) {
+  .strategy {
+    height: 420px;
+  }
+
+  .brand {
+    height: 370px;
+  }
+
+  .apps {
+    height: 420px;
+  }
+
+  .store {
+    height: 400px;
+  }
+
+  .mobile,
+  .development {
+    height: 440px;
+  }
+
+  .header {
+    padding-top: 32px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

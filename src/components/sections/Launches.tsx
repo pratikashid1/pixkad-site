@@ -75,12 +75,30 @@ export default function Launches() {
               key={`${launch.store}-${launch.year}`}
               onPointerEnter={() => showPreview(index)}
               onPointerLeave={hidePreview}
-              className="grid grid-cols-2 items-center rounded-2xl border-b border-line px-3 py-5 transition-colors duration-300 hover:bg-surface md:grid-cols-[1.5fr_1fr_1fr_0.3fr] md:px-5 md:py-6"
+              className="grid grid-cols-[minmax(0,1fr)_112px] items-center rounded-2xl border-b border-line px-3 py-5 transition-colors duration-300 hover:bg-surface md:grid-cols-[1.5fr_1fr_1fr_0.3fr] md:px-5 md:py-6"
             >
-              <h3 className="text-lg font-medium md:text-xl">{launch.store}</h3>
-              <p className="justify-self-end text-sm text-mist md:justify-self-auto">{launch.category}</p>
-              <p className="mt-3 text-sm text-mist md:mt-0">{launch.work}</p>
-              <p className="mt-3 justify-self-end text-sm text-mist md:mt-0">{launch.year}</p>
+              <div className="min-w-0 md:hidden">
+                <h3 className="text-lg font-medium">{launch.store}</h3>
+                <p className="mt-1 text-sm text-mist">{launch.category}</p>
+                <p className="mt-4 text-sm text-mist">{launch.work}</p>
+                <p className="mt-1 text-sm text-mist">{launch.year}</p>
+              </div>
+              <div
+                aria-hidden="true"
+                className="h-[150px] w-[112px] justify-self-end rounded-[14px] p-3 md:hidden"
+                style={{ backgroundColor: accents[index] }}
+              >
+                <svg viewBox="0 0 140 90" className="h-full w-full" fill="none">
+                  <rect x="18" y="12" width="104" height="66" rx="12" fill="#f4f4f4" />
+                  <circle cx="70" cy="45" r="22" fill="#242424" />
+                  <rect x="58" y="32" width="24" height="26" rx="12" fill="#f4f4f4" opacity="0.7" />
+                </svg>
+              </div>
+
+              <h3 className="hidden text-xl font-medium md:block">{launch.store}</h3>
+              <p className="hidden text-sm text-mist md:block">{launch.category}</p>
+              <p className="hidden text-sm text-mist md:block">{launch.work}</p>
+              <p className="hidden text-sm text-mist md:block">{launch.year}</p>
             </article>
           ))}
         </div>

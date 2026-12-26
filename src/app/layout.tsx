@@ -14,26 +14,29 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://pixkad.com",
   ),
   title: {
-    default: "Pixkad | Shopify store design and development",
+    default: "Shopify Store Design Agency | Pixkad",
     template: "%s | Pixkad",
   },
   description:
-    "Pixkad designs and builds Shopify stores that are fast, clear and built to sell.",
+    "Pixkad is a Shopify design agency creating fast, mobile-friendly online stores that look great and are built to turn visitors into customers.",
   openGraph: {
-    type: "website",
-    siteName: "Pixkad",
-    title: "Pixkad | Shopify store design and development",
+    title: "Shopify Store Design Agency | Pixkad",
     description:
-      "Pixkad designs and builds Shopify stores that are fast, clear and built to sell.",
+      "Pixkad is a Shopify design agency creating fast, mobile-friendly online stores that look great and are built to turn visitors into customers.",
+    url: "/",
+    siteName: "Pixkad",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pixkad" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pixkad | Shopify store design and development",
+    title: "Shopify Store Design Agency | Pixkad",
     description:
-      "Pixkad designs and builds Shopify stores that are fast, clear and built to sell.",
+      "Pixkad is a Shopify design agency creating fast, mobile-friendly online stores that look great and are built to turn visitors into customers.",
+    images: ["/og-image.png"],
   },
 };
 

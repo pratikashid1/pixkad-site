@@ -11,14 +11,26 @@ import Faq from "@/components/sections/Faq";
 import Cta from "@/components/sections/Cta";
 
 export const metadata: Metadata = {
-  title: "Shopify store design and development",
+  title: "Shopify Store Design Agency",
   description:
-    "Original Shopify strategy, design, development and growth for modern ecommerce brands.",
+    "Pixkad is a Shopify design agency creating fast, mobile-friendly online stores that look great and are built to turn visitors into customers.",
   openGraph: {
-    title: "Pixkad | Shopify store design and development",
+    title: "Shopify Store Design Agency | Pixkad",
     description:
-      "Original Shopify strategy, design, development and growth for modern ecommerce brands.",
+      "Pixkad is a Shopify design agency creating fast, mobile-friendly online stores that look great and are built to turn visitors into customers.",
+    url: "/",
+    siteName: "Pixkad",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pixkad" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shopify Store Design Agency | Pixkad",
+    description:
+      "Pixkad is a Shopify design agency creating fast, mobile-friendly online stores that look great and are built to turn visitors into customers.",
+    images: ["/og-image.png"],
+  },
+  alternates: { canonical: "/" },
 };
 
 export default function Home() {

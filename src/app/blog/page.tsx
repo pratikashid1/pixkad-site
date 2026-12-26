@@ -3,12 +3,26 @@ import Link from "next/link";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "Shopify design, development and ecommerce articles from Pixkad.",
+  title: "Shopify Design Blog",
+  description:
+    "Explore practical Shopify design, development and ecommerce articles covering store strategy, theme builds, conversion and mobile shopping today.",
   openGraph: {
-    title: "Pixkad Blog",
-    description: "Shopify design, development and ecommerce articles from Pixkad.",
+    title: "Shopify Design Blog | Pixkad",
+    description:
+      "Explore practical Shopify design, development and ecommerce articles covering store strategy, theme builds, conversion and mobile shopping today.",
+    url: "/blog",
+    siteName: "Pixkad",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Pixkad Shopify Design Blog" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shopify Design Blog | Pixkad",
+    description:
+      "Explore practical Shopify design, development and ecommerce articles covering store strategy, theme builds, conversion and mobile shopping today.",
+    images: ["/og-image.png"],
+  },
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {

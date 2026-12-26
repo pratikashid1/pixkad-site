@@ -2,12 +2,26 @@ import type { Metadata } from "next";
 import ContactForm from "@/app/contact/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Tell Pixkad about your Shopify store project.",
+  title: "Contact the Shopify Agency",
+  description:
+    "Contact Pixkad to discuss your Shopify store design, development or ecommerce growth project and find the right next step for your business.",
   openGraph: {
-    title: "Contact Pixkad",
-    description: "Tell Pixkad about your Shopify store project.",
+    title: "Contact the Shopify Agency | Pixkad",
+    description:
+      "Contact Pixkad to discuss your Shopify store design, development or ecommerce growth project and find the right next step for your business.",
+    url: "/contact",
+    siteName: "Pixkad",
+    type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Contact Pixkad" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact the Shopify Agency | Pixkad",
+    description:
+      "Contact Pixkad to discuss your Shopify store design, development or ecommerce growth project and find the right next step for your business.",
+    images: ["/og-image.png"],
+  },
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

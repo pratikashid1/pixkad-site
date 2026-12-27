@@ -27,10 +27,10 @@
   border-radius: 50%;
   background: linear-gradient(
     135deg,
-    #61d994 0%,
+    #ff9878 0%,
     var(--color-mint) 22%,
     var(--color-brand) 68%,
-    #06452f 100%
+    #b52e16 100%
   );
   transform: translate(-50%, -50%) scale(0);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);

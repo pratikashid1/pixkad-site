@@ -237,18 +237,6 @@
   }
 }
 
-.call {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 20;
-  padding: 20px 34px;
-  border-radius: 99px;
-  background: #7048f6;
-  color: #fff;
-  text-decoration: none;
-}
-
 @keyframes float {
   to {
     translate: 0 -14px;
@@ -335,9 +323,6 @@
     width: 100px;
   }
 
-  .call {
-    padding: 14px 24px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

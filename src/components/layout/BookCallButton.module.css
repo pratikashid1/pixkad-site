@@ -1,0 +1,43 @@
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 18px 28px;
+  border: 0;
+  border-radius: 9999px;
+  box-shadow: none;
+  overflow: hidden;
+  isolation: isolate;
+  background: #6e43f0;
+  color: #fff;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.fill {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0d8050;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (hover: hover) {
+  .cta:hover .fill {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.cta:focus-visible .fill {
+  transform: translate(-50%, -50%) scale(1);
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import FillButton from "@/components/ui/FillButton";
+import BookCallButton from "@/components/layout/BookCallButton";
 import { site } from "@/content/site";
 import SalesTrendWidget from "@/components/visuals/SalesTrendWidget";
 import WeeklyOrdersWidget from "@/components/visuals/WeeklyOrdersWidget";
@@ -33,14 +34,7 @@ export default function Cta() {
             >
               Write to us
             </FillButton>
-            <FillButton
-              href={site.bookingUrl}
-              className="bg-surface-2 text-paper"
-              fillClassName="bg-violet"
-              sizeClassName="rounded-xl px-6 py-4"
-            >
-              Book a call
-            </FillButton>
+            <BookCallButton href={site.bookingUrl} />
           </div>
         </div>
 

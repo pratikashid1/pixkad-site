@@ -69,9 +69,6 @@ export default function Hero() {
           <div className={`${s.bars} ${s.chart}`}>{bars(12)}</div>
         </div>
       </div>
-      <a className={s.call} href="#contact">
-        Book a call ↗
-      </a>
     </section>
   );
 }

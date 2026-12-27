@@ -30,11 +30,11 @@ export default function Cta() {
               href={`mailto:${site.email}`}
               className="bg-brand text-paper"
               fillClassName="bg-violet"
-              sizeClassName="rounded-xl px-6 py-4"
+              sizeClassName="rounded-2xl px-6 py-4"
             >
               Write to us
             </FillButton>
-            <BookCallButton href={site.bookingUrl} />
+            <BookCallButton href={site.bookingUrl} variant="inline" />
           </div>
         </div>
 

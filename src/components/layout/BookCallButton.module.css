@@ -41,3 +41,15 @@
 .cta:focus-visible .fill {
   transform: translate(-50%, -50%) scale(1);
 }
+
+.inline {
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: var(--color-surface-2);
+  line-height: 1.5;
+}
+
+.inline .fill {
+  background: var(--color-brand);
+}

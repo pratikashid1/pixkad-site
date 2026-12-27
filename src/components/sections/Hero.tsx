@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import s from "./Hero.module.css";
 
 const bars = (n: number) =>
@@ -9,6 +9,8 @@ const bars = (n: number) =>
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
     const onScroll = () =>
@@ -20,6 +22,27 @@ export default function Hero() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reducedMotion) {
+      video.pause();
+      return;
+    }
+
+    void video.play().catch((error: unknown) => {
+      console.error("Unable to autoplay the hero video.", error);
+    });
+  }, [reducedMotion]);
 
   return (
     <section ref={ref} className={s.hero}>
@@ -65,23 +88,17 @@ export default function Hero() {
           <b>+58%</b>
         </div>
         <div className={s.screen}>
-          <div className={s.row}>
-            <span>Shopify sales</span>
-            <span className={s.live}>● Live</span>
-          </div>
-          <strong className={s.total}>$128,430</strong>
-          <div className={s.stats}>
-            <span>
-              Orders<b>1,284</b>
-            </span>
-            <span>
-              Conversion<b>3.8%</b>
-            </span>
-            <span>
-              Avg. order<b>$100</b>
-            </span>
-          </div>
-          <div className={`${s.bars} ${s.chart}`}>{bars(12)}</div>
+          <video
+            ref={videoRef}
+            className={s.screenVideo}
+            src="/hero-loop.mp4"
+            autoPlay={!reducedMotion}
+            loop
+            muted
+            playsInline
+            controls={reducedMotion}
+            aria-label="Looping showcase video"
+          />
         </div>
       </div>
     </section>

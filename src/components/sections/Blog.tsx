@@ -5,8 +5,8 @@ import { site } from "@/content/site";
 const covers = [
   (
     <svg key="first" viewBox="0 0 600 340" className="h-full w-full" fill="none" aria-hidden="true">
-      <rect width="600" height="340" fill="#dfe8df" />
-      <circle cx="420" cy="150" r="125" fill="#52d986" />
+      <rect width="600" height="340" fill="#e5e5e5" />
+      <circle cx="420" cy="150" r="125" fill="var(--color-mint)" />
       <rect x="330" y="78" width="180" height="220" rx="90" fill="#f4f4f4" />
       <rect x="370" y="110" width="100" height="188" rx="50" fill="#242424" />
     </svg>
@@ -23,7 +23,7 @@ const covers = [
       <rect width="600" height="340" fill="#e9e4c9" />
       <rect x="95" y="70" width="410" height="200" rx="24" fill="#f7f7f2" />
       <circle cx="300" cy="170" r="70" fill="#2467e8" />
-      <rect x="270" y="140" width="60" height="60" rx="30" fill="#52d986" />
+      <rect x="270" y="140" width="60" height="60" rx="30" fill="var(--color-mint)" />
     </svg>
   ),
 ];

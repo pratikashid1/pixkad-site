@@ -81,12 +81,12 @@ export default function Stats() {
     (
       <svg key="arc" viewBox="0 0 120 48" className="h-12 w-[120px]" fill="none" aria-hidden="true">
         <path d="M4 38a56 56 0 0 1 112 0" stroke="#343434" strokeWidth="8" strokeLinecap="round" />
-        <path d="M4 38a56 56 0 0 1 90-22" stroke="#52d986" strokeWidth="8" strokeLinecap="round" />
+        <path d="M4 38a56 56 0 0 1 90-22" stroke="var(--color-mint)" strokeWidth="8" strokeLinecap="round" />
       </svg>
     ),
     (
       <svg key="sparkline" viewBox="0 0 120 48" className="h-12 w-[120px]" fill="none" aria-hidden="true">
-        <path d="M3 38L20 30L35 34L52 18L68 24L83 10L99 16L117 4" stroke="#52d986" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        <path d="M3 38L20 30L35 34L52 18L68 24L83 10L99 16L117 4" stroke="var(--color-mint)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
         <circle cx="117" cy="4" r="4" fill="#fad531" />
       </svg>
     ),

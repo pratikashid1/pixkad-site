@@ -44,7 +44,7 @@ const tileIcons = [
   Triangle,
 ];
 
-const highlightColors = ["#ee3524", "#8148f5", "#ec1889", "#4fd77c"];
+const highlightColors = ["#ee3524", "#8148f5", "#ec1889", "var(--color-mint)"];
 const weekdays = ["M", "T", "W", "T", "F", "S", "S"];
 const dates = Array.from({ length: 14 }, (_, index) => index + 1);
 

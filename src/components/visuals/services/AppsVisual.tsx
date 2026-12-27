@@ -45,14 +45,14 @@ export default function AppsVisual() {
         <p className="text-xs text-mist">Stock overview</p>
         <svg viewBox="0 0 180 100" className="mt-4 h-[100px] w-full" fill="none">
           <path d="M4 88H176" stroke="#303030" />
-          <path className="apps-line" d="M5 78C32 72 35 48 58 55C82 62 91 30 112 38C137 47 148 20 175 14" stroke="#52d986" strokeWidth="3" strokeLinecap="round" strokeDasharray="180" />
+          <path className="apps-line" d="M5 78C32 72 35 48 58 55C82 62 91 30 112 38C137 47 148 20 175 14" stroke="var(--color-mint)" strokeWidth="3" strokeLinecap="round" strokeDasharray="180" />
         </svg>
       </div>
       <div className="absolute right-5 top-16 h-44 w-[44%] rotate-[5deg] rounded-2xl border border-line bg-[#f0eee8] p-4 text-ink">
         <p className="text-xs font-medium">Orders</p>
         {[0, 1, 2, 3].map((item) => (
           <div key={item} className="mt-3 flex items-center gap-2">
-            <span className="h-7 w-7 rounded-full" style={{ backgroundColor: item % 2 ? "#6d43f0" : "#52d986" }} />
+            <span className="h-7 w-7 rounded-full" style={{ backgroundColor: item % 2 ? "#6d43f0" : "var(--color-mint)" }} />
             <div className="flex-1">
               <div className="h-1.5 rounded-full bg-[#ccc]" />
               <div className="mt-2 h-1 w-[70%] rounded-full bg-[#dedede]" />

@@ -410,7 +410,7 @@
 }
 
 .wallpaperGreen {
-  background: #10c86a;
+  background: var(--color-brand);
   clip-path: polygon(44% 40%, 100% 48%, 100% 100%, 44% 100%, 59% 67%);
 }
 
@@ -527,7 +527,7 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: #31c775;
+  background: var(--color-brand);
   color: #fff;
 }
 
@@ -617,7 +617,7 @@
 
 .deliveryLine svg:last-child {
   margin-left: auto;
-  color: #31c775;
+  color: var(--color-brand);
 }
 
 .panelActions {
@@ -723,7 +723,7 @@
   left: 270px;
   width: 73px;
   height: 73px;
-  background: #4fd77c;
+  background: var(--color-brand);
   color: #092615;
   font-size: 13px;
   font-weight: 600;

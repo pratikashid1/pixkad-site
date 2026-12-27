@@ -173,7 +173,7 @@
   height: 12px;
   place-items: center;
   border-radius: 50%;
-  background: #6ee787;
+  background: var(--color-mint);
   color: #090909;
   font-size: 9px;
   font-weight: 700;

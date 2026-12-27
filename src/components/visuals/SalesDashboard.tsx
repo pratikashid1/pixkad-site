@@ -149,14 +149,14 @@ export default function SalesDashboard() {
               />
               <defs>
                 <linearGradient id="sales-area" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#52d986" />
-                  <stop offset="100%" stopColor="#52d986" stopOpacity="0" />
+                  <stop offset="0%" stopColor="var(--color-mint)" />
+                  <stop offset="100%" stopColor="var(--color-mint)" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <polyline
                 className="dashboard-redraw"
                 points={monthlyPoints}
-                stroke="#52d986"
+                stroke="var(--color-mint)"
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"

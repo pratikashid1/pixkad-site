@@ -26,7 +26,7 @@ export default function ThemeVisual() {
   }, []);
 
   const designs = [
-    "from-[#dfe6dc]",
+    "from-[#e7e7e2]",
     "from-[#ddd5f4]",
     "from-[#f3daa9]",
   ];

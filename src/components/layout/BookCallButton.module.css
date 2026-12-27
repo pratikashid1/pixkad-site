@@ -25,7 +25,13 @@
   width: 250%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #0d8050;
+  background: linear-gradient(
+    135deg,
+    #61d994 0%,
+    var(--color-mint) 22%,
+    var(--color-brand) 68%,
+    #06452f 100%
+  );
   transform: translate(-50%, -50%) scale(0);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -48,8 +54,4 @@
   border-radius: 16px;
   background: var(--color-surface-2);
   line-height: 1.5;
-}
-
-.inline .fill {
-  background: var(--color-brand);
 }

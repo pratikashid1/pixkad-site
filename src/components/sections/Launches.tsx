@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { site } from "@/content/site";
 
-const accents = ["#52d986", "#6d43f0", "#fad531", "#2467e8", "#ff94bd", "#efeee8"];
+const accents = ["var(--color-mint)", "#6d43f0", "#fad531", "#2467e8", "#ff94bd", "#efeee8"];
 
 export default function Launches() {
   const ref = useRef<HTMLElement>(null);

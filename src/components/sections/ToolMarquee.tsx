@@ -19,7 +19,7 @@ export default function ToolMarquee() {
             height={size}
             rx="2"
             transform={`rotate(${part * 45} ${x} ${y})`}
-            fill={part % 2 === 0 ? "#52d986" : "#6d43f0"}
+            fill={part % 2 === 0 ? "var(--color-mint)" : "#6d43f0"}
           />
         );
       })}

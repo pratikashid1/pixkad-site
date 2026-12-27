@@ -45,7 +45,7 @@ export default function StrategyVisual() {
     <div ref={ref} className="relative h-64 w-full overflow-hidden" aria-hidden="true">
       <svg viewBox="0 0 280 260" className="absolute inset-0 h-full w-full" fill="none">
         <g className="strategy-ring origin-[140px_130px]">
-          <circle cx="140" cy="130" r="88" stroke="#52d986" strokeWidth="8" strokeDasharray="170 385" strokeLinecap="round" />
+          <circle cx="140" cy="130" r="88" stroke="var(--color-mint)" strokeWidth="8" strokeDasharray="170 385" strokeLinecap="round" />
         </g>
         <g className="strategy-ring origin-[140px_130px]">
           <circle cx="140" cy="130" r="88" stroke="#6d43f0" strokeWidth="8" strokeDasharray="100 455" strokeLinecap="round" strokeDashoffset="-190" />

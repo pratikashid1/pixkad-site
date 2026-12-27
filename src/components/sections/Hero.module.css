@@ -108,7 +108,7 @@
 }
 
 .live {
-  color: #95bf47;
+  color: var(--color-mint);
 }
 
 .total {
@@ -134,7 +134,7 @@
   flex: 1;
   height: 45%;
   border-radius: 6px;
-  background: #95bf47;
+  background: var(--color-mint);
   transform-origin: bottom;
   animation: grow 2.4s ease-in-out infinite alternate;
 }

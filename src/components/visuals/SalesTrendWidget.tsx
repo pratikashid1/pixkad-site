@@ -33,7 +33,7 @@ export default function SalesTrendWidget() {
         <path
           className="trend-line"
           d="M3 62C19 59 24 43 38 48C53 53 58 29 74 35C89 41 94 18 110 24C124 29 130 10 147 7"
-          stroke="#52d986"
+          stroke="var(--color-mint)"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray="180"

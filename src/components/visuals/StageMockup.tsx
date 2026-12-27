@@ -4,7 +4,7 @@ type Props = {
 
 export default function StageMockup({ variant }: Props) {
   const config = {
-    launch: { accent: "#52d986", pale: "#b9dec8", name: "Field" },
+    launch: { accent: "var(--color-mint)", pale: "#ecece7", name: "Field" },
     grow: { accent: "#6d43f0", pale: "#c9baf7", name: "Shape" },
     scale: { accent: "#fad531", pale: "#e9dc9c", name: "Form" },
   }[variant];

@@ -83,7 +83,7 @@ function BadgeWidget() {
 const avatarColors = [
   "linear-gradient(135deg, #f3a982, #ae4a37)",
   "linear-gradient(135deg, #e5ce8c, #8c6a38)",
-  "linear-gradient(135deg, #9cc7b2, #477c68)",
+  "linear-gradient(135deg, color-mix(in srgb, var(--color-brand) 35%, white), color-mix(in srgb, var(--color-brand) 65%, black))",
   "linear-gradient(135deg, #baa5df, #695397)",
 ];
 

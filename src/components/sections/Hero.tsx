@@ -96,7 +96,6 @@ export default function Hero() {
             loop
             muted
             playsInline
-            controls={reducedMotion}
             aria-label="Looping showcase video"
           />
         </div>

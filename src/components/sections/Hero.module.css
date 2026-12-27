@@ -169,14 +169,6 @@
   font-size: 2rem;
 }
 
-.mini {
-  left: 4%;
-  top: -150px;
-  width: 160px;
-  animation-delay: -2s;
-  transform: translateY(calc(var(--p) * -120px));
-}
-
 .week {
   right: 4%;
   top: -290px;
@@ -274,12 +266,6 @@
     font-size: 1.3rem;
   }
 
-  .mini {
-    left: 6%;
-    top: 112px;
-    width: 100px;
-  }
-
   .week {
     right: 5%;
     top: 0;
@@ -296,7 +282,7 @@
 
   .conv {
     left: 6%;
-    top: 460px;
+    top: 380px;
     width: 100px;
   }
 

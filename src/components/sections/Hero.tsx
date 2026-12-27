@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import OrdersToday from "../OrdersToday";
 import s from "./Hero.module.css";
 
 const bars = (n: number) =>
@@ -71,10 +72,7 @@ export default function Hero() {
             priority
           />
         </a>
-        <div className={`${s.card} ${s.mini}`}>
-          <small>Orders today</small>
-          <div className={s.bars}>{bars(5)}</div>
-        </div>
+        <OrdersToday />
         <div className={`${s.card} ${s.week}`}>
           <small>Weekly orders</small>
           <div className={s.bars}>{bars(7)}</div>

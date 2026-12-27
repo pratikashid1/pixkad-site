@@ -1,0 +1,170 @@
+.ordersToday {
+  position: absolute;
+  top: -150px;
+  left: 4%;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 180px;
+  height: 180px;
+  flex: 0 0 180px;
+  overflow: hidden;
+  border: 1px solid #2e3236;
+  border-radius: 24px;
+  background: #1f1f1f;
+  transform: translateY(calc(var(--p, 0) * -120px));
+  animation: ordersTodayFloat 5s ease-in-out -2s infinite alternate;
+}
+
+.ordersToday__rule {
+  position: absolute;
+  top: 91px;
+  right: 16%;
+  left: 16%;
+  border-top: 1px dashed #383838;
+}
+
+.ordersToday__bubbleGroup {
+  position: absolute;
+  top: 19px;
+  left: 60%;
+  width: max-content;
+  transform: translateX(-50%);
+}
+
+.ordersToday__bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 14px;
+  background: #262a35;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ordersToday__bubble::after {
+  position: absolute;
+  bottom: -3px;
+  left: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: #262a35;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.ordersToday__dot {
+  position: absolute;
+  right: 2px;
+  bottom: -10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.ordersToday__rocket {
+  position: absolute;
+  top: 59px;
+  left: 39%;
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 18px rgb(0 0 0 / 32%);
+  font-size: 27px;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.ordersToday__barsWindow {
+  position: absolute;
+  right: 0;
+  bottom: 25px;
+  left: 0;
+  height: 72px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 5%,
+    #000 22%,
+    #000 78%,
+    transparent 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 5%,
+    #000 22%,
+    #000 78%,
+    transparent 95%,
+    transparent 100%
+  );
+}
+
+.ordersToday__barsTrack {
+  display: flex;
+  align-items: flex-end;
+  gap: 11px;
+  width: max-content;
+  height: 72px;
+  animation: ordersTodayBars 5.1s linear infinite;
+  will-change: transform;
+}
+
+.ordersToday__bar {
+  flex: 0 0 18px;
+  border-radius: 4px;
+  background: #434343;
+}
+
+.ordersToday__bar--coral {
+  background: #ff6f52;
+}
+
+@keyframes ordersTodayBars {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-203px);
+  }
+}
+
+@keyframes ordersTodayFloat {
+  to {
+    translate: 0 -14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ordersToday {
+    top: 112px;
+    left: 6%;
+    scale: 0.55555556;
+    transform-origin: top left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ordersToday,
+  .ordersToday__barsTrack {
+    animation: none;
+  }
+
+  .ordersToday {
+    transform: none;
+    translate: none;
+  }
+}

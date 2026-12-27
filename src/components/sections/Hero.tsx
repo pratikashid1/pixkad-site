@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import s from "./Hero.module.css";
 
@@ -32,7 +33,21 @@ export default function Hero() {
         That Sell
       </h1>
       <div className={s.stage}>
-        <div className={`${s.card} ${s.icon}`}>🛍️</div>
+        <a
+          href="https://www.shopify.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${s.card} ${s.icon}`}
+          aria-label="Shopify homepage"
+        >
+          <Image
+            src="/shopify-shopping-bag.svg"
+            alt=""
+            width={48}
+            height={54}
+            priority
+          />
+        </a>
         <div className={`${s.card} ${s.mini}`}>
           <small>Orders today</small>
           <div className={s.bars}>{bars(5)}</div>

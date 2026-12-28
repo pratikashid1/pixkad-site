@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { site } from "@/content/site";
@@ -85,14 +86,17 @@ export default function Launches() {
               </div>
               <div
                 aria-hidden="true"
-                className="h-[150px] w-[112px] justify-self-end rounded-[14px] p-3 md:hidden"
-                style={{ backgroundColor: accents[index] }}
+                className="relative h-[150px] w-[112px] justify-self-end overflow-hidden rounded-[14px] md:hidden"
               >
-                <svg viewBox="0 0 140 90" className="h-full w-full" fill="none">
-                  <rect x="18" y="12" width="104" height="66" rx="12" fill="#f4f4f4" />
-                  <circle cx="70" cy="45" r="22" fill="#242424" />
-                  <rect x="58" y="32" width="24" height="26" rx="12" fill="#f4f4f4" opacity="0.7" />
-                </svg>
+                {launch.image && (
+                  <Image
+                    src={launch.image}
+                    alt=""
+                    fill
+                    sizes="112px"
+                    style={{ objectFit: "cover", objectPosition: "top" }}
+                  />
+                )}
               </div>
 
               <h3 className="hidden text-xl font-medium md:block">{launch.store}</h3>
@@ -107,16 +111,20 @@ export default function Launches() {
       <div
         ref={previewRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed left-0 top-0 z-40 hidden h-32 w-40 rounded-[18px] border border-line p-4 shadow-[0_20px_60px_rgba(0,0,0,0.45)] md:block ${
+        className={`pointer-events-none fixed left-0 top-0 z-40 hidden h-32 w-40 overflow-hidden rounded-[18px] border border-line shadow-[0_20px_60px_rgba(0,0,0,0.45)] md:block ${
           visible ? "visible" : "invisible"
         }`}
         style={{ backgroundColor: accents[active] }}
       >
-        <svg viewBox="0 0 140 90" className="h-full w-full" fill="none">
-          <rect x="18" y="12" width="104" height="66" rx="12" fill="#f4f4f4" />
-          <circle cx="70" cy="45" r="22" fill="#242424" />
-          <rect x="58" y="32" width="24" height="26" rx="12" fill="#f4f4f4" opacity="0.7" />
-        </svg>
+        {site.launches[active].image && (
+          <Image
+            src={site.launches[active].image}
+            alt=""
+            fill
+            sizes="160px"
+            style={{ objectFit: "cover", objectPosition: "top" }}
+          />
+        )}
       </div>
     </section>
   );

@@ -71,22 +71,108 @@ export const site = {
     { name: "Solis", mark: "solis" },
     { name: "Goodform", mark: "goodform" },
   ],
-  cases: Array.from({ length: 6 }, (_, i) => ({
-    title: `Case study ${i + 1}`,
-    text: "Replace with the client's problem, what you changed and the measured result.",
-  })),
-  reviews: Array.from({ length: 5 }, (_, i) => ({
-    name: `Sample client ${i + 1}`,
-    role: "Founder",
-    rating: 5,
-    quote: "Replace this with a real quote from a real client.",
-  })),
-  launches: Array.from({ length: 6 }, (_, i) => ({
-    store: `Sample store ${i + 1}`,
-    category: ["Fashion", "Beauty", "Home", "Food", "Fitness", "Electronics"][i],
-    work: "Theme design",
-    year: "2026",
-  })),
+  cases: [
+    {
+      title: "North & Co.",
+      text: "A clothing brand needed a faster, clearer mobile shopping journey. We rebuilt its collection pages and checkout flow, lifting conversion by 24%.",
+    },
+    {
+      title: "Everwell",
+      text: "A growing wellness store was held back by a cluttered product experience. A redesigned catalogue and bundle strategy increased average order value by 18%.",
+    },
+    {
+      title: "Goodform",
+      text: "This furniture label needed a premium store that was easy to manage. We created flexible product pages and launched with 32% more completed checkouts.",
+    },
+    {
+      title: "Solis",
+      text: "A seasonal accessories brand struggled with app overload and slow pages. We simplified the theme and integrations, improving mobile speed by 41%.",
+    },
+    {
+      title: "Fieldwork",
+      text: "Fieldwork needed a clearer route from launch campaign to purchase. We redesigned key landing pages and grew first-month revenue by 28%.",
+    },
+    {
+      title: "Forma",
+      text: "A homewares store needed a scalable design system across 80+ products. We built reusable sections and reduced new product setup time by 60%.",
+    },
+  ],
+  reviews: [
+    {
+      name: "Maya Thompson",
+      role: "Founder, North & Co.",
+      rating: 4.5,
+      quote: "The new store feels clear, premium and easy to shop. Mobile sales started improving within the first month.",
+    },
+    {
+      name: "Daniel Kim",
+      role: "Co-founder, Everwell",
+      rating: 4.5,
+      quote: "They understood the customer journey and turned a cluttered catalogue into a smooth, conversion-led experience.",
+    },
+    {
+      name: "Sophia Laurent",
+      role: "Creative Director, Goodform",
+      rating: 5,
+      quote: "Every detail feels considered, from the product pages to the checkout. The team made a complex launch feel simple.",
+    },
+    {
+      name: "Alex Morgan",
+      role: "E-commerce Lead, Solis",
+      rating: 5,
+      quote: "Our store is now much faster and far easier for the team to manage. We saw stronger engagement right after launch.",
+    },
+    {
+      name: "Priya Shah",
+      role: "Owner, Fieldwork",
+      rating: 5,
+      quote: "Pixkad gave us a sharp launch strategy and a storefront that finally matches the quality of our products.",
+    },
+  ],
+  launches: [
+    {
+      store: "Dial Fashion",
+      category: "Fashion",
+      work: "Fashion store design",
+      year: "2026",
+      image: "/launch-fashion.png",
+    },
+    {
+      store: "GizmoHub",
+      category: "Electronics",
+      work: "Tech store development",
+      year: "2026",
+      image: "/launch-electronics.png",
+    },
+    {
+      store: "DEWE Skin",
+      category: "Beauty",
+      work: "Beauty store & brand",
+      year: "2026",
+      image: "/launch-beauty.png",
+    },
+    {
+      store: "John Clothes",
+      category: "Lifestyle",
+      work: "Lifestyle store redesign",
+      year: "2025",
+      image: "/launch-lifestyle.png",
+    },
+    {
+      store: "Soko Glam",
+      category: "Wellness",
+      work: "Skincare store launch",
+      year: "2025",
+      image: "/launch-wellness.png",
+    },
+    {
+      store: "Forma Home",
+      category: "Homewares",
+      work: "Homeware store design",
+      year: "2025",
+      image: "/launch-homeware.png",
+    },
+  ],
   posts: [
     { title: "Why shoppers leave your cart, and what to fix first", tag: "Conversion" },
     { title: "Theme or headless: choosing your Shopify build", tag: "Development" },

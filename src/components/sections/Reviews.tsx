@@ -3,6 +3,42 @@
 import { Star } from "lucide-react";
 import { site } from "@/content/site";
 
+function ReviewStars({
+  rating,
+  labelled = false,
+}: {
+  rating: number;
+  labelled?: boolean;
+}) {
+  const fullStars = Math.floor(rating);
+  const hasHalfStar = rating - fullStars >= 0.5;
+
+  return (
+    <div
+      className="mt-1 flex gap-0.5 text-amber"
+      aria-label={labelled ? `${rating} out of 5 stars` : undefined}
+      aria-hidden={!labelled}
+    >
+      {Array.from({ length: 5 }, (_, index) => {
+        if (index < fullStars) {
+          return <Star key={index} size={12} fill="currentColor" aria-hidden="true" />;
+        }
+        if (hasHalfStar && index === fullStars) {
+          return (
+            <span key={index} className="relative h-3 w-3" aria-hidden="true">
+              <Star className="absolute inset-0 text-[#d8d8d8]" size={12} fill="none" />
+              <span className="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
+                <Star size={12} fill="currentColor" />
+              </span>
+            </span>
+          );
+        }
+        return <Star key={index} className="text-[#d8d8d8]" size={12} fill="none" aria-hidden="true" />;
+      })}
+    </div>
+  );
+}
+
 export default function Reviews() {
   const cards = (
     <div className="flex shrink-0">
@@ -19,11 +55,7 @@ export default function Reviews() {
             </div>
             <div className="text-right">
               <p className="text-3xl font-medium">{review.rating.toFixed(1)}</p>
-              <div className="mt-1 flex gap-0.5 text-amber" aria-label={`${review.rating} out of 5 stars`}>
-                {Array.from({ length: review.rating }).map((_, index) => (
-                  <Star key={index} size={12} fill="currentColor" aria-hidden="true" />
-                ))}
-              </div>
+              <ReviewStars rating={review.rating} labelled />
             </div>
           </div>
           <blockquote className="mt-auto text-lg leading-relaxed">
@@ -58,11 +90,7 @@ export default function Reviews() {
                   </div>
                   <div className="text-right">
                     <p className="text-3xl font-medium">{review.rating.toFixed(1)}</p>
-                    <div className="mt-1 flex gap-0.5 text-amber" aria-hidden="true">
-                      {Array.from({ length: review.rating }).map((_, index) => (
-                        <Star key={index} size={12} fill="currentColor" />
-                      ))}
-                    </div>
+                    <ReviewStars rating={review.rating} />
                   </div>
                 </div>
                 <blockquote className="mt-auto text-lg leading-relaxed">

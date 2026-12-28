@@ -190,10 +190,10 @@
   }
 
   .screenCard {
-    position: relative;
-    inset: auto;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
     margin: 0;
     border-width: 4px;
     border-radius: 14px;

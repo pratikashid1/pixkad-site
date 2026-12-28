@@ -3,13 +3,15 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { ScrollTrigger } from "@/lib/gsap";
 
 export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
     let active = true;
+    let lenis: Lenis | null = null;
+    let frame = 0;
     const refresh = () => {
       if (!active) return;
       window.requestAnimationFrame(() => {
@@ -30,23 +32,49 @@ export default function SmoothScroll() {
       };
     }
 
-    const lenis = new Lenis({ autoRaf: false, anchors: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    const stop = () => lenis.stop();
-    const start = () => lenis.start();
+    const desktopMouse = window.matchMedia(
+      "(min-width: 1024px) and (pointer: fine)",
+    );
+
+    const stop = () => lenis?.stop();
+    const start = () => lenis?.start();
+    const tick = (time: number) => {
+      lenis?.raf(time);
+      frame = window.requestAnimationFrame(tick);
+    };
+
+    const startSmoothScroll = () => {
+      if (lenis || !desktopMouse.matches) return;
+      lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.09 });
+      lenis.on("scroll", ScrollTrigger.update);
+      frame = window.requestAnimationFrame(tick);
+      refresh();
+    };
+
+    const stopSmoothScroll = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      lenis?.destroy();
+      lenis = null;
+      refresh();
+    };
+
+    const handleDesktopChange = () => {
+      if (desktopMouse.matches) startSmoothScroll();
+      else stopSmoothScroll();
+    };
+
+    startSmoothScroll();
+    desktopMouse.addEventListener("change", handleDesktopChange);
     window.addEventListener("pixkad:lenis-stop", stop);
     window.addEventListener("pixkad:lenis-start", start);
 
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
     return () => {
       active = false;
+      desktopMouse.removeEventListener("change", handleDesktopChange);
       window.removeEventListener("pixkad:lenis-stop", stop);
       window.removeEventListener("pixkad:lenis-start", start);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      stopSmoothScroll();
     };
   }, [pathname]);
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 import {
   motion,
   useInView,
@@ -26,6 +27,41 @@ function useMediaQuery(query: string) {
   return matches;
 }
 
+function useViewportMask(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    let frame = 0;
+    let inView = false;
+    const update = () => {
+      if (!inView) return;
+      const top = element.getBoundingClientRect().top;
+      element.style.setProperty("--top", `${top}px`);
+      frame = window.requestAnimationFrame(update);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) {
+          cancelAnimationFrame(frame);
+          frame = window.requestAnimationFrame(update);
+        } else {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      },
+      { rootMargin: "20% 0px 20% 0px" },
+    );
+
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [ref]);
+}
+
 function StageRow({
   stage,
   reducedMotion,
@@ -38,76 +74,82 @@ function StageRow({
   animationsReady: boolean;
 }) {
   const rowRef = useRef<HTMLElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   const inView = useInView(rowRef, { amount: 0.15 });
   const { scrollYProgress } = useScroll({
     target: rowRef,
     offset: ["start end", "end start"],
   });
-  const cardRotate = useTransform(scrollYProgress, [0, 0.5, 1], [-10, -2, 8]);
-  const cardOpacity = useTransform(
+  const textY = useTransform(scrollYProgress, [0, 1], ["-40vh", "40vh"]);
+  const mockupY = useTransform(scrollYProgress, [0, 1], ["-40vh", "40vh"]);
+  const frontRotate = useTransform(scrollYProgress, [0, 1], [-12, 12]);
+  const frontOpacity = useTransform(
     scrollYProgress,
-    [0.1, 0.35, 0.65, 0.9],
-    [0.2, 1, 1, 0.2],
+    [0.22, 0.42, 0.68, 0.86],
+    [0, 1, 1, 0.2],
   );
-  const cardY = useTransform(scrollYProgress, [0, 1], [40, -40]);
-  const shapeY = useTransform(scrollYProgress, [0, 1], [22, -22]);
-  const titleOpacity = useTransform(
-    scrollYProgress,
-    [0.1, 0.35, 0.65, 0.9],
-    [0.05, 1, 1, 0.05],
-  );
-  const paragraphOpacity = useTransform(
-    scrollYProgress,
-    [0.1, 0.35, 0.65, 0.9],
-    [0.05, 1, 1, 0.05],
-  );
-  const highlightOpacity = useTransform(
-    scrollYProgress,
-    [0.1, 0.35, 0.65, 0.9],
-    [0.05, 1, 1, 0.05],
-  );
-  const mockupStyle = reducedMotion
-    ? { opacity: 1, y: 0, rotate: 0, scale: 1 }
-    : desktop
-      ? { opacity: cardOpacity, y: cardY, rotate: cardRotate, scale: 1 }
-      : undefined;
-  const textStyle = (opacity: typeof titleOpacity) =>
-    !animationsReady || reducedMotion || !desktop ? undefined : { opacity };
+  const backRotate = useTransform(scrollYProgress, [0, 1], [-16, 16]);
+  useViewportMask(textRef);
 
   return (
     <article ref={rowRef} className={styles.stageRow}>
-      <div className={styles.stageCopy}>
-        <motion.h3 style={textStyle(titleOpacity)}>{stage.title}</motion.h3>
-        <motion.p className={styles.paragraph} style={textStyle(paragraphOpacity)}>
+      <motion.div
+        ref={textRef}
+        className={`${styles.stageCopy} ${
+          desktop && !reducedMotion ? styles.viewportMask : ""
+        }`}
+        style={
+          desktop && !reducedMotion && animationsReady
+            ? { y: textY }
+            : undefined
+        }
+      >
+        <h3>{stage.title}</h3>
+        <p className={styles.paragraph}>
           {stage.paragraph}
-        </motion.p>
-        <motion.p className={styles.highlight} style={textStyle(highlightOpacity)}>
+        </p>
+        <p className={styles.highlight}>
           <strong>{stage.highlightLead}</strong>
           {stage.highlightText}
-        </motion.p>
-      </div>
+        </p>
+      </motion.div>
       <div className={styles.visualBand}>
         <motion.div
-          className={styles.decorativeShape}
-          aria-hidden="true"
+          className={styles.mockupGroup}
           style={
-            animationsReady && desktop && !reducedMotion
-              ? { y: shapeY, rotate: 10 }
-              : { rotate: 10 }
-          }
-        />
-        <motion.div
-          className={styles.screenCard}
-          style={animationsReady ? mockupStyle : undefined}
-          initial={false}
-          animate={
-            animationsReady && !desktop && !reducedMotion
-              ? { opacity: inView ? 1 : 0, scale: inView ? 1 : 0.96 }
+            desktop && !reducedMotion && animationsReady
+              ? { y: mockupY }
               : undefined
           }
-          transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <StageMockups variant={stage.mockup} image={stage.image} />
+          <motion.div
+            className={styles.backCard}
+            aria-hidden="true"
+            style={
+              desktop && !reducedMotion
+                ? { rotate: backRotate }
+                : { rotate: 0 }
+            }
+          />
+          <motion.div
+            className={styles.screenCard}
+            style={
+              desktop
+                ? reducedMotion
+                  ? { opacity: 1, rotate: 0 }
+                  : { opacity: frontOpacity, rotate: frontRotate }
+                : undefined
+            }
+            initial={false}
+            animate={
+              animationsReady && !desktop && !reducedMotion
+                ? { opacity: inView ? 1 : 0, scale: inView ? 1 : 0.96 }
+                : undefined
+            }
+            transition={{ duration: 0.7, ease: "easeOut" }}
+          >
+            <StageMockups variant={stage.mockup} image={stage.image} />
+          </motion.div>
         </motion.div>
       </div>
     </article>
@@ -119,11 +161,7 @@ export default function StagesSection() {
   const [animationsReady, setAnimationsReady] = useState(false);
   const desktop = useMediaQuery("(min-width: 1024px)");
   const reducedMotion = useReducedMotion() === true;
-  const { scrollYProgress } = useScroll({
-    target: introRef,
-    offset: ["start 0.9", "start 0.25"],
-  });
-  const introOpacity = useTransform(scrollYProgress, [0, 1], [0.3, 1]);
+  useViewportMask(introRef);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setAnimationsReady(true));
@@ -134,12 +172,9 @@ export default function StagesSection() {
     <section className={styles.section} aria-labelledby="stages-heading">
       <motion.header
         ref={introRef}
-        className={styles.intro}
-        style={
-          animationsReady
-            ? { opacity: reducedMotion ? 1 : introOpacity }
-            : undefined
-        }
+        className={`${styles.intro} ${
+          desktop && !reducedMotion ? styles.viewportMask : ""
+        }`}
       >
         <h2 id="stages-heading">{stagesIntro.title}</h2>
         <p>{stagesIntro.subtitle}</p>

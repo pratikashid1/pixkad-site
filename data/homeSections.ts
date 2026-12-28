@@ -78,6 +78,7 @@ export const growthStages: GrowthStage[] = [
       "You have a product and need a store that is ready to sell. We set up Shopify, design the theme, connect payments and shipping, and test the checkout.",
     highlightLead: "Our goal",
     highlightText: " is to get you live and taking your first orders.",
+    image: "/new-store-launch.png",
     mockup: "launch",
   },
   {
@@ -86,6 +87,7 @@ export const growthStages: GrowthStage[] = [
       "You are making sales and want more of them. We redesign product and collection pages, speed up mobile and set up email flows.",
     highlightLead: "Our focus",
     highlightText: " is a higher conversion rate and more repeat buyers.",
+    image: "/growth-store.png",
     mockup: "growth",
   },
   {
@@ -94,6 +96,7 @@ export const growthStages: GrowthStage[] = [
       "You have steady traffic and rising costs. We remove apps you don't need and smooth out the buying journey.",
     highlightLead: "Our focus",
     highlightText: " is to cut costs and improve user experience.",
+    image: "/scale-store.png",
     mockup: "scale",
   },
 ];

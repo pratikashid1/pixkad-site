@@ -90,16 +90,30 @@
   place-items: center;
   border-radius: 14px;
   background: #1c1c1c;
-  color: #090909;
+  color: #f7f7f7;
   transition:
     background-color 500ms ease,
     color 500ms ease;
 }
 
-.tileIcon {
-  width: 58px;
-  height: 58px;
-  stroke-width: 2.2;
+.brandLogo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+}
+
+.brandMark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+}
+
+.brandName {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
 }
 
 .tileLit {
@@ -1012,9 +1026,14 @@
     height: 72px;
   }
 
-  .tileIcon {
-    width: 42px;
-    height: 42px;
+  .brandMark {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .brandName {
+    font-size: 7px;
   }
 }
 

@@ -5,19 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   ArrowRight,
-  Asterisk,
   Check,
-  Circle,
   Code2,
-  Diamond,
-  Hexagon,
   Package,
-  Plus,
   ShoppingBag,
-  Square,
-  Star,
   Store,
-  Triangle,
   Truck,
 } from "lucide-react";
 import {
@@ -33,15 +25,15 @@ import {
 import ServiceCard from "./ServiceCard";
 import styles from "./ServiceCards.module.css";
 
-const tileIcons = [
-  Asterisk,
-  Circle,
-  Diamond,
-  Hexagon,
-  Plus,
-  Square,
-  Star,
-  Triangle,
+const dummyBrands = [
+  { mark: "orbit", name: "NOVA" },
+  { mark: "arch", name: "ARC" },
+  { mark: "pulse", name: "PULSE" },
+  { mark: "cube", name: "CUBE" },
+  { mark: "leaf", name: "MINT" },
+  { mark: "spark", name: "VELA" },
+  { mark: "kite", name: "KITE" },
+  { mark: "ring", name: "MONO" },
 ];
 
 const highlightColors = ["#ee3524", "#8148f5", "#ec1889", "var(--color-mint)"];
@@ -74,6 +66,51 @@ type TileGlow = {
 };
 
 type ActiveTiles = Record<string, TileGlow>;
+
+function BrandMark({ kind }: { kind: string }) {
+  return (
+    <svg className={styles.brandMark} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      {kind === "orbit" && (
+        <>
+          <circle cx="20" cy="20" r="12" stroke="currentColor" strokeWidth="2" />
+          <circle cx="20" cy="20" r="5" fill="currentColor" />
+          <path d="M8 20h24" stroke="currentColor" strokeWidth="1.5" />
+        </>
+      )}
+      {kind === "arch" && (
+        <path d="M7 31V17C7 9.8 12.8 4 20 4s13 5.8 13 13v14M13 31V17c0-3.9 3.1-7 7-7s7 3.1 7 7v14" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+      )}
+      {kind === "pulse" && (
+        <path d="M4 22h7l4-10 6 18 5-12h10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+      {kind === "cube" && (
+        <>
+          <path d="m20 5 13 7.5v15L20 35 7 27.5v-15L20 5Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <path d="m7 12.5 13 7.5 13-7.5M20 20v15" stroke="currentColor" strokeWidth="2" />
+        </>
+      )}
+      {kind === "leaf" && (
+        <>
+          <path d="M31 7C18 8 8 14 8 25c0 5 4 8 9 8 11 0 15-12 14-26Z" stroke="currentColor" strokeWidth="2" />
+          <path d="M10 31c7-7 13-12 21-20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </>
+      )}
+      {kind === "spark" && (
+        <path d="m20 4 3.8 10.2L34 18l-10.2 3.8L20 32l-3.8-10.2L6 18l10.2-3.8L20 4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      )}
+      {kind === "kite" && (
+        <path d="M20 4 32 18 20 36 8 18 20 4Zm0 0v32M8 18h24" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      )}
+      {kind === "ring" && (
+        <>
+          <circle cx="20" cy="20" r="13" stroke="currentColor" strokeWidth="2" />
+          <circle cx="20" cy="20" r="7" stroke="currentColor" strokeWidth="2" />
+          <circle cx="20" cy="20" r="2" fill="currentColor" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 function StrategyDiagram() {
   return (
@@ -191,7 +228,7 @@ function BrandMarquee() {
     let token = 0;
     const interval = window.setInterval(() => {
       const row = Math.floor(Math.random() * 2);
-      const tile = Math.floor(Math.random() * tileIcons.length);
+      const tile = Math.floor(Math.random() * dummyBrands.length);
       const key = `${row}-${tile}`;
       const nextToken = ++token;
       const color =
@@ -232,7 +269,7 @@ function BrandMarquee() {
           >
             {[0, 1].map((copy) => (
               <div className={styles.marqueeGroup} key={copy}>
-                {tileIcons.map((Icon, tile) => {
+                {dummyBrands.map((brand, tile) => {
                   const glow = prefersReducedMotion
                     ? undefined
                     : activeTiles[`${row}-${tile}`];
@@ -246,7 +283,10 @@ function BrandMarquee() {
                           : undefined
                       }
                     >
-                      <Icon className={styles.tileIcon} aria-hidden="true" />
+                      <span className={styles.brandLogo} aria-hidden="true">
+                        <BrandMark kind={brand.mark} />
+                        <span className={styles.brandName}>{brand.name}</span>
+                      </span>
                     </div>
                   );
                 })}
@@ -466,7 +506,7 @@ function StoreHomeMockup({
         alt=""
         fill
         sizes="(max-width: 767px) 70vw, 274px"
-        style={{ objectFit: "cover" }}
+        style={{ objectFit: "cover", objectPosition: "top" }}
       />
     );
   }

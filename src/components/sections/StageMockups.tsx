@@ -165,7 +165,7 @@ export default function StageMockups({ variant, image }: Props) {
         alt=""
         fill
         sizes="(max-width: 1023px) 100vw, 46vw"
-        style={{ objectFit: "cover" }}
+        style={{ objectFit: "cover", objectPosition: "top" }}
       />
     );
   }

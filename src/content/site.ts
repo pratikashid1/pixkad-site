@@ -63,8 +63,14 @@ export const site = {
     { id: "mobile", title: "Mobile shopping", text: "Screens designed for thumbs, with a short path to checkout." },
     { id: "development", title: "Development", text: "Clean Liquid and headless builds that stay fast and editable." },
   ],
-  // SAMPLE: show a real client's name or logo only with their permission
-  clients: ["Client logo 1", "Client logo 2", "Client logo 3", "Client logo 4", "Client logo 5"],
+  // SAMPLE: replace these names and marks with real client brands after approval
+  clients: [
+    { name: "North & Co.", mark: "north" },
+    { name: "Everwell", mark: "everwell" },
+    { name: "Fieldwork", mark: "fieldwork" },
+    { name: "Solis", mark: "solis" },
+    { name: "Goodform", mark: "goodform" },
+  ],
   cases: Array.from({ length: 6 }, (_, i) => ({
     title: `Case study ${i + 1}`,
     text: "Replace with the client's problem, what you changed and the measured result.",

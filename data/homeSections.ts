@@ -44,17 +44,17 @@ export const proofHeadline =
 // SAMPLE VALUES: replace with real Pixkad figures before launch
 export const proofStats: ProofStat[] = [
   {
-    number: "$2M+",
+    number: "100K+",
     description: "In sales made through stores we designed",
     widget: "ux",
   },
   {
-    number: "40+",
+    number: "10+",
     description: "Shopify stores designed and launched",
     widget: "badge",
   },
   {
-    number: "500K",
+    number: "200K",
     description: "Shoppers visiting our clients' stores every month",
     widget: "avatars",
   },

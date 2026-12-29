@@ -8,7 +8,7 @@ export const site = {
   nav: [
     { label: "Work", href: "/#work" },
     { label: "Services", href: "/#services" },
-    { label: "Blog", href: "/#blog" },
+    { label: "Blog", href: "/blog" },
     { label: "About", href: "/#about" },
   ],
   hero: {
@@ -172,11 +172,6 @@ export const site = {
       year: "2025",
       image: "/launch-homeware.png",
     },
-  ],
-  posts: [
-    { title: "Why shoppers leave your cart, and what to fix first", tag: "Conversion" },
-    { title: "Theme or headless: choosing your Shopify build", tag: "Development" },
-    { title: "A product page checklist for mobile buyers", tag: "Design" },
   ],
   // SAMPLE: edit every answer so it matches how you really work
   faqs: [

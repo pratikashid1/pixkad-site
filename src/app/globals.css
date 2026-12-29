@@ -38,6 +38,84 @@ body {
   overflow-x: clip; /* "clip", not "hidden": hidden breaks position: sticky */
 }
 
+.blog-article-body {
+  color: #222;
+  font-size: 16px;
+  line-height: 30px;
+}
+
+.blog-article-body p {
+  margin: 0 0 20px;
+}
+
+.blog-article-body h2 {
+  counter-increment: blog-section;
+  margin: 56px 0 20px;
+  color: #0a0a0a;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 44px;
+}
+
+.blog-article-body {
+  counter-reset: blog-section;
+}
+
+.blog-article-body h2::before {
+  content: counter(blog-section) ". ";
+}
+
+.blog-article-body h3 {
+  margin: 34px 0 16px;
+  color: #0a0a0a;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.blog-article-body .blog-article-label {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.blog-article-body ul {
+  margin: 0 0 24px;
+  padding-left: 24px;
+  list-style: disc;
+}
+
+.blog-article-body li {
+  padding-left: 2px;
+}
+
+.blog-article-body li + li {
+  margin-top: 8px;
+}
+
+.blog-article-body a {
+  color: #2f7de1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-article-body figure {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.blog-article-body figcaption {
+  color: #777;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.blog-article-media {
+  will-change: transform, opacity;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-mint);
   outline-offset: 3px;
@@ -49,5 +127,23 @@ body {
   *::after {
     animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .blog-article-media {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .blog-article-body h2 {
+    margin-top: 44px;
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .blog-article-body figure {
+    margin-top: 32px;
+    margin-bottom: 32px;
   }
 }

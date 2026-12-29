@@ -124,7 +124,7 @@ export default function Header() {
       >
         <nav
           aria-label="Primary navigation"
-          className={`mx-auto flex h-16 w-[calc(100vw-32px)] max-w-[360px] items-center rounded-2xl border p-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-colors duration-300 md:h-[52px] md:w-[620px] md:max-w-none ${
+          className={`mx-auto flex h-16 w-[calc(100vw-32px)] max-w-[360px] items-center rounded-2xl border p-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.12)] backdrop-blur-xl transition-colors duration-300 max-md:pointer-events-none max-md:border-0 max-md:bg-transparent max-md:shadow-none max-md:backdrop-blur-none md:h-[52px] md:w-[620px] md:max-w-none ${
             light
               ? "border-white/50 bg-paper-2/90 text-ink"
               : "border-line bg-[#181818]/95 text-paper"
@@ -132,7 +132,7 @@ export default function Header() {
         >
           <Link
             href="/"
-            className="flex h-10 shrink-0 items-center px-3"
+            className="flex h-10 shrink-0 items-center px-3 max-md:pointer-events-auto max-md:h-11 max-md:w-11 max-md:justify-center max-md:rounded-xl max-md:border max-md:border-white/10 max-md:bg-[rgba(26,26,26,0.85)] max-md:px-0 max-md:backdrop-blur-[12px]"
             aria-label="Pixkad home"
           >
             <Image
@@ -140,7 +140,7 @@ export default function Header() {
               alt="Pixkad"
               width={112}
               height={112}
-              className="h-[52px] w-[52px] object-contain md:h-[55px] md:w-[55px]"
+              className="h-[52px] w-[52px] object-contain max-md:h-10 max-md:w-10 md:h-[55px] md:w-[55px]"
             />
           </Link>
 
@@ -172,7 +172,7 @@ export default function Header() {
 
           <button
             type="button"
-            className="ml-auto flex h-12 w-12 shrink-0 items-center justify-center rounded-xl md:hidden"
+            className="ml-auto flex h-12 w-12 shrink-0 items-center justify-center rounded-xl max-md:pointer-events-auto max-md:h-11 max-md:w-11 max-md:border max-md:border-white/10 max-md:bg-[rgba(26,26,26,0.85)] max-md:backdrop-blur-[12px] md:hidden"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -183,7 +183,7 @@ export default function Header() {
       </header>
 
       {menuOpen && (
-        <div ref={menuRef} className="fixed inset-0 z-40 md:hidden">
+        <div ref={menuRef} className="fixed inset-0 z-40 pointer-events-auto md:hidden">
           <button
             type="button"
             className="mobile-menu-backdrop fixed inset-0 z-0 cursor-default bg-ink/45"
@@ -191,11 +191,7 @@ export default function Header() {
             aria-label="Close menu"
           />
           <div
-            className={`mobile-menu-panel fixed top-24 right-4 left-4 z-10 max-h-[calc(100dvh-112px)] overflow-y-auto rounded-3xl border p-3 shadow-[0_24px_70px_rgba(0,0,0,0.45)] ${
-              light
-                ? "border-black/10 bg-paper-2 text-ink"
-                : "border-line bg-surface text-paper"
-            }`}
+            className="mobile-menu-panel fixed top-[78px] right-4 left-4 z-10 max-h-[calc(100dvh-94px)] overflow-y-auto rounded-2xl border border-white/10 bg-[#1a1a1a] p-3 text-paper shadow-[0_24px_70px_rgba(0,0,0,0.45)]"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col">
             {site.nav.map((item) => (

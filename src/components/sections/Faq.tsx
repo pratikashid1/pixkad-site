@@ -32,7 +32,7 @@ export default function Faq() {
   };
 
   return (
-    <section className="px-6 py-20 md:px-10 md:py-32">
+    <section id="questions-and-answers" className="px-6 py-20 md:px-10 md:py-32">
       <div className="mx-auto grid max-w-[1200px] gap-10 md:grid-cols-[0.8fr_1.2fr]">
         <h2 className="text-[clamp(2.25rem,5vw,4.75rem)] font-medium leading-[1.02] tracking-tight">
           Questions and answers

@@ -9,7 +9,7 @@ export const site = {
     { label: "Work", href: "/#work" },
     { label: "Services", href: "/#services" },
     { label: "Blog", href: "/blog" },
-    { label: "About", href: "/#about" },
+    { label: "FAQ's", href: "/#questions-and-answers" },
   ],
   hero: {
     pill: "Shopify design and development agency",
@@ -224,9 +224,8 @@ export const site = {
     },
   ],
   socials: [
-    { label: "Instagram", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "Behance", href: "#" },
-    { label: "X", href: "#" },
+    { label: "X", href: "https://x.com/pixkad" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/pixkad" },
+    { label: "Instagram", href: "https://www.instagram.com/pixkad_" },
   ],
 };

@@ -147,3 +147,61 @@ body {
     margin-bottom: 32px;
   }
 }
+
+@property --orbit {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.card-glow,
+.card-orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.card-glow {
+  background: radial-gradient(
+    circle 190px at var(--x, 50%) var(--y, 50%),
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.035) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-glow[data-on] {
+  opacity: 1;
+}
+
+.card-orbit {
+  padding: 1px;
+  background: conic-gradient(
+    from var(--orbit),
+    rgba(255, 255, 255, 0.25),
+    transparent 80deg,
+    transparent 280deg,
+    rgba(255, 255, 255, 0.25)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: card-orbit 6.4s linear infinite;
+}
+
+@keyframes card-orbit {
+  to {
+    --orbit: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-orbit {
+    display: none;
+  }
+}

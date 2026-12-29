@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
+import CardSpotlight from "@/components/CardSpotlight";
 import styles from "./ServiceCard.module.css";
 
 type ServiceCardProps = {
@@ -73,6 +74,7 @@ export default function ServiceCard({
         </header>
         {children}
       </div>
+      <CardSpotlight />
     </motion.article>
   );
 }

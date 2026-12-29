@@ -27,12 +27,12 @@ export default function Header() {
         gsap.fromTo(
           ".mobile-menu-backdrop",
           { opacity: 0 },
-          { opacity: 1, duration: 0.2, ease: "power3.out" },
+          { opacity: 1, duration: 0.15, ease: "power3.out" },
         );
         gsap.fromTo(
           ".mobile-menu-panel",
           { opacity: 0, y: -12, scale: 0.98 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power3.out" },
+          { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: "power3.out" },
         );
       });
 

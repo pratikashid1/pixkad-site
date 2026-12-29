@@ -173,16 +173,55 @@ export const site = {
       image: "/launch-homeware.png",
     },
   ],
-  // SAMPLE: edit every answer so it matches how you really work
   faqs: [
-    { q: "How soon can we start?", a: "After a short call we confirm the scope and a start date." },
-    { q: "How does a project run?", a: "Discovery, design, build, testing, launch, then support." },
-    { q: "Do you charge a fixed price?", a: "Fixed price for a defined scope, hourly for ongoing work." },
-    { q: "Can you move my store to Shopify?", a: "Yes. We plan products, customers, orders and redirects first." },
-    { q: "How long does a store take?", a: "It depends on scope. You get a timeline with the quote." },
-    { q: "Can my team edit the store afterwards?", a: "Yes. Pages are built from sections you can edit." },
-    { q: "Do you redesign existing stores?", a: "Yes, from one page to the whole store." },
-    { q: "Do you help after launch?", a: "Yes, with fixes, improvements and new features." },
+    {
+      q: "Can you build a Shopify store from scratch?",
+      a: "Yes. I can set up and design a complete Shopify store, including the layout, products, branding, essential apps, and other required store elements.",
+    },
+    {
+      q: "Can you redesign my existing Shopify store?",
+      a: "Absolutely. I can redesign your existing store to give it a more modern, professional, mobile-friendly, and conversion-focused look.",
+    },
+    {
+      q: "Can you build a one-product or dropshipping store?",
+      a: "Yes. I can create both one-product stores and dropshipping stores, including product setup, store design, branding, and the required apps.",
+    },
+    {
+      q: "Can you help me choose winning products?",
+      a: "Yes. Product research is included in the relevant packages, and I can help identify products with good market potential based on your niche and target audience.",
+    },
+    {
+      q: "Can you customize a Shopify theme?",
+      a: "Yes. I can customize your Shopify theme to match your brand, improve the layout, and create a smoother shopping experience across desktop and mobile.",
+    },
+    {
+      q: "Can you migrate my WooCommerce store to Shopify?",
+      a: "Yes. I can help migrate your WooCommerce store to Shopify while keeping the important store data and structure properly organized.",
+    },
+    {
+      q: "Can you integrate Shopify apps?",
+      a: "Yes. I can install and configure the apps your store needs, such as reviews, upsells, marketing, and other essential eCommerce features.",
+    },
+    {
+      q: "Is SEO included in the Shopify store?",
+      a: "Yes. Basic on-page SEO is included, such as page titles, meta descriptions and image alt text. Ongoing SEO, such as keyword research and content writing, is quoted separately.",
+    },
+    {
+      q: "Do I need to buy a premium Shopify theme?",
+      a: "No. I can work with your existing theme or a suitable free theme.",
+    },
+    {
+      q: "Do you also design a logo?",
+      a: "Yes. Logo creation is part of the service, so your store looks complete and consistent.",
+    },
+    {
+      q: "How long does it take to build a store?",
+      a: "A starter store with up to 10 products is delivered in 5 days. Larger or custom stores can take longer, depending on what you need.",
+    },
+    {
+      q: "Do you offer support after the store is launched?",
+      a: "Yes. I offer post-launch support and can help with store management, optimization and scaling.",
+    },
   ],
   socials: [
     { label: "Instagram", href: "#" },

@@ -4,11 +4,15 @@ import { ArrowUpRight } from "lucide-react";
 import type { PointerEvent } from "react";
 import styles from "./BookCallButton.module.css";
 
+export const FIVERR_GIG_URL = "https://www.fiverr.com/s/gvNAANL";
+
 export default function BookCallButton({
   href,
+  label,
   variant = "floating",
 }: {
   href: string;
+  label: string;
   variant?: "floating" | "inline";
 }) {
   const moveFill = (e: PointerEvent<HTMLAnchorElement>) => {
@@ -20,12 +24,14 @@ export default function BookCallButton({
   return (
     <a
       href={href}
+      target="_blank"
+      rel="noopener noreferrer"
       className={`${styles.cta} ${variant === "inline" ? styles.inline : ""}`}
       onPointerEnter={moveFill}
       onPointerLeave={moveFill}
     >
       <span className={styles.fill} aria-hidden="true" />
-      Book a call
+      {label}
       <ArrowUpRight size={18} aria-hidden />
     </a>
   );

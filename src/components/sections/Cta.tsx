@@ -1,7 +1,7 @@
 "use client";
 
 import FillButton from "@/components/ui/FillButton";
-import BookCallButton from "@/components/layout/BookCallButton";
+import BookCallButton, { FIVERR_GIG_URL } from "@/components/layout/BookCallButton";
 import { site } from "@/content/site";
 import SalesTrendWidget from "@/components/visuals/SalesTrendWidget";
 import WeeklyOrdersWidget from "@/components/visuals/WeeklyOrdersWidget";
@@ -34,7 +34,7 @@ export default function Cta() {
             >
               Write to us
             </FillButton>
-            <BookCallButton href={site.bookingUrl} variant="inline" />
+            <BookCallButton href={FIVERR_GIG_URL} label="Order on Fiverr" variant="inline" />
           </div>
         </div>
 
